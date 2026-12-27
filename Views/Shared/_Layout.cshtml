@@ -1,0 +1,157 @@
+@{
+    var portfolio = ViewData["Portfolio"] as PortfolioData;
+    var brandText = portfolio?.Profile.BrandText ?? "portfolio.dev";
+    var monogram = portfolio?.Profile.Monogram ?? "DP";
+    var fullName = portfolio?.Profile.FullName ?? "Developer";
+    var socialLinks = portfolio?.Profile.SocialLinks ?? [];
+    var pageTitle = ViewData["Title"]?.ToString();
+    var titleText = string.IsNullOrWhiteSpace(pageTitle)
+        ? $"{fullName} — .NET Developer Portfolio"
+        : $"{pageTitle} · {fullName}";
+    var isHome = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Index", StringComparison.OrdinalIgnoreCase);
+    var homeBase = isHome ? string.Empty : Url.Action("Index", "Home");
+}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@(portfolio?.Profile.ShortBio ?? "Personal developer portfolio built with ASP.NET Core MVC (.NET 10).")" />
+    <title>@titleText</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+                var theme = saved || (prefersLight ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a class="brand" href="@Url.Action("Index", "Home")#top" aria-label="@fullName Home">
+                <span class="brand-badge">@monogram</span>
+                <span class="brand-text">@brandText</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+                <a class="nav-link" href="@(homeBase)#about">About</a>
+                <a class="nav-link" href="@(homeBase)#skills">Skills</a>
+                <a class="nav-link" href="@(homeBase)#projects">Projects</a>
+                <a class="nav-link" href="@(homeBase)#experience">Experience</a>
+                <a class="nav-link" href="@(homeBase)#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="search-trigger" id="searchTrigger" aria-label="Quick search" aria-haspopup="dialog" aria-controls="searchModal" title="Quick Search (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <span class="search-trigger-text">Search...</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+
+                <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch Dark / Light theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <a class="btn btn-primary btn-sm nav-cta" href="@(homeBase)#contact">Hire Me</a>
+
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="@Url.Action("Index", "Home")#top">
+                    <span class="brand-badge">@monogram</span>
+                    <span class="brand-text">@brandText</span>
+                </a>
+                <p class="footer-note">Built with ASP.NET Core MVC (.NET 10) &amp; clean modern CSS.</p>
+            </div>
+
+            <div class="footer-socials">
+                @foreach (var link in socialLinks)
+                {
+                    <a href="@link.Url"
+                       class="social-pill"
+                       target="@(link.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? "_blank" : null)"
+                       rel="@(link.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? "noopener noreferrer" : null)"
+                       aria-label="@link.Name"
+                       title="@link.Name">
+                        <partial name="_IconPartial" model="link.Icon" />
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; @DateTime.Now.Year @fullName. All rights reserved.</span>
+            <a href="#top" class="back-to-top" id="backToTop">Back to top &uarr;</a>
+        </div>
+    </footer>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Quick search" hidden>
+        <div class="search-backdrop" data-search-close></div>
+        <div class="search-dialog glass-card" data-search-url="@Url.Action("SearchIndex", "Home")">
+            <div class="search-input-wrap">
+                <svg class="search-lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search projects, skills, GST, BigQuery, experience, contact..." autocomplete="off" spellcheck="false" />
+                <button type="button" class="search-esc" data-search-close aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

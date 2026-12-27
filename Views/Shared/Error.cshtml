@@ -1,0 +1,19 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="glass-card error-card">
+            <span class="section-eyebrow">Error</span>
+            <h1>We hit an unexpected bump.</h1>
+            <p class="section-subtitle left">Please try refreshing the page or head back to the portfolio homepage.</p>
+            @if (Model.ShowRequestId)
+            {
+                <p class="error-id">Request ID: <code>@Model.RequestId</code></p>
+            }
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+        </div>
+    </div>
+</section>

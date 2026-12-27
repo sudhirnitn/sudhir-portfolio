@@ -1,0 +1,495 @@
+{
+  "profile": {
+    "fullName": "Sudhir Kumar",
+    "brandText": "sudhir.dev",
+    "monogram": "SK",
+    "greeting": "Hi, I'm",
+    "headlinePrefix": "Building reliable",
+    "headlineHighlight": ".NET & ERP",
+    "headlineSuffix": "software.",
+    "rotatingRoles": [
+      "C# & .NET Software Developer",
+      "WinForms & DevExpress ERP Developer",
+      "SQL Server & BigQuery ETL Engineer",
+      "REST API & GST Integration Specialist"
+    ],
+    "shortBio": "Software Engineer with {{EXPERIENCE_YEARS}} years of hands-on C# and .NET experience building enterprise ERP desktop applications (WinForms & DevExpress), optimizing MS SQL Server databases, integrating GST e-Invoice/e-Way Bill and Pine Labs REST APIs, and developing .NET Core reporting APIs.",
+    "location": "Surat, Gujarat, India",
+    "availabilityText": "Open to software engineering opportunities",
+    "isAvailable": true,
+    "careerStartDate": "2024-06-01",
+    "email": "sudhirkumar9960@gmail.com",
+    "phone": "+91 9931604136",
+    "resumeUrl": "#contact",
+    "socialLinks": [
+      {
+        "name": "Email",
+        "icon": "mail",
+        "url": "https://mail.google.com/mail/?view=cm&fs=1&to=sudhirkumar9960@gmail.com",
+        "handle": "sudhirkumar9960@gmail.com"
+      },
+      {
+        "name": "Phone",
+        "icon": "phone",
+        "url": "tel:+919931604136",
+        "handle": "+91 9931604136"
+      },
+      {
+        "name": "LinkedIn",
+        "icon": "linkedin",
+        "url": "https://www.linkedin.com/in/sudhir-kumar-7aa652211/",
+        "handle": "sudhir-kumar-7aa652211"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github",
+        "url": "https://github.com/sudhirnitn/sudhir-portfolio",
+        "handle": "@sudhirnitn"
+      }
+    ],
+    "codeCardLines": [
+      "public sealed class DeveloperProfile",
+      "{",
+      "    public string Name => \"Sudhir Kumar\";",
+      "    public string Stack => \"C# · .NET · DevExpress · SQL\";",
+      "    public string Focus => \"ERP, REST APIs & ETL\";",
+      "    public string Location => \"Surat, Gujarat, India\";",
+      "    public double ExperienceYrs => {{EXPERIENCE_YEARS}};",
+      "}"
+    ]
+  },
+  "stats": [
+    {
+      "value": 0,
+      "suffix": "{{EXPERIENCE_SUFFIX}} yrs",
+      "label": "C# / .NET Experience"
+    },
+    {
+      "value": 8,
+      "suffix": ".96/10",
+      "label": "B.Tech CGPA · NIT Nagaland"
+    },
+    {
+      "value": 9,
+      "suffix": "+",
+      "label": "Key Systems & Projects"
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Languages Spoken"
+    }
+  ],
+  "about": {
+    "heading": "About Me",
+    "subtitle": "C# and .NET developer focused on enterprise ERP systems, SQL performance, and real-world API integrations.",
+    "paragraphs": [
+      "I'm a Software Engineer with {{EXPERIENCE_YEARS}} years of hands-on experience designing, developing, and maintaining enterprise ERP desktop applications using C#, .NET Framework, WinForms, DevExpress, and MS SQL Server at Spectrum Dyes and Chemicals Pvt. Ltd.",
+      "I specialize in object-oriented programming (OOPS), relational database design, T-SQL stored procedures, ADO.NET, and automating business workflows through third-party REST APIs — including GST e-Invoice (IRN), e-Way Bill, and Pine Labs payments — alongside .NET Core reporting APIs and SQL Server-to-BigQuery ETL pipelines."
+    ],
+    "highlights": [
+      {
+        "label": "Current Role",
+        "value": "Software Developer · Spectrum Dyes"
+      },
+      {
+        "label": "Education",
+        "value": "B.Tech CSE · NIT Nagaland (8.96)"
+      },
+      {
+        "label": "Location",
+        "value": "Surat, Gujarat, India"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Hindi, Bhojpuri, Gujarati"
+      }
+    ]
+  },
+  "services": [
+    {
+      "icon": "layout",
+      "title": "Enterprise ERP Development",
+      "description": "Design and build ERP desktop modules and UI workflows from scratch using C# (WinForms) and DevExpress Controls."
+    },
+    {
+      "icon": "server",
+      "title": "REST APIs & Integrations",
+      "description": "Automate GST e-Invoice (IRN), e-Way Bill, Pine Labs payment gateway integrations, and .NET Core reporting APIs."
+    },
+    {
+      "icon": "database",
+      "title": "Database Design & SQL Tuning",
+      "description": "Relational schemas, complex T-SQL queries, stored procedures, and performance optimization across MS SQL Server, MySQL, and SQLite."
+    },
+    {
+      "icon": "sparkles",
+      "title": "Data Sync & ETL Pipelines",
+      "description": "Reliable batch-wise data synchronization from MS SQL Server to Google BigQuery with duplicate-prevention logic."
+    }
+  ],
+  "skillCategories": [
+    {
+      "name": "Languages & .NET",
+      "icon": "server",
+      "items": [
+        {
+          "name": "C# / .NET Framework & .NET Core",
+          "level": 92
+        },
+        {
+          "name": "SQL (T-SQL) & Stored Procedures",
+          "level": 92
+        },
+        {
+          "name": "ASP.NET & ASP.NET Web API",
+          "level": 80
+        },
+        {
+          "name": "Python, C++, C, Java",
+          "level": 76
+        }
+      ]
+    },
+    {
+      "name": "UI & Frameworks",
+      "icon": "layout",
+      "items": [
+        {
+          "name": "Windows Forms (WinForms)",
+          "level": 92
+        },
+        {
+          "name": "DevExpress Controls",
+          "level": 90
+        },
+        {
+          "name": "Django & Tkinter",
+          "level": 74
+        },
+        {
+          "name": "HTML & CSS",
+          "level": 76
+        }
+      ]
+    },
+    {
+      "name": "Databases & Data Access",
+      "icon": "database",
+      "items": [
+        {
+          "name": "MS SQL Server & Query Optimization",
+          "level": 92
+        },
+        {
+          "name": "ADO.NET & LINQ",
+          "level": 88
+        },
+        {
+          "name": "MySQL & SQLite",
+          "level": 82
+        },
+        {
+          "name": "Google BigQuery & ETL",
+          "level": 82
+        }
+      ]
+    },
+    {
+      "name": "APIs, Tools & Core",
+      "icon": "wrench",
+      "items": [
+        {
+          "name": "REST APIs & GST Portal (IRN / e-Way)",
+          "level": 90
+        },
+        {
+          "name": "Pine Labs Payment Gateway",
+          "level": 84
+        },
+        {
+          "name": "Visual Studio, SSMS 20/22 & Postman",
+          "level": 90
+        },
+        {
+          "name": "SVN / TortoiseSVN / VisualSVN",
+          "level": 85
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "sale-application",
+      "title": "Sale Application & GST Automation",
+      "category": "ERP & API",
+      "year": "2025",
+      "featured": true,
+      "accent": "indigo",
+      "summary": "Multi-branch billing for Tax Invoices, Credit/Debit Notes with automated GST Portal e-Invoice (IRN) & e-Way Bill API integration and GSTR-1 return data prep.",
+      "description": "An enterprise-grade sales, billing, and GST compliance application built with C#, WinForms, DevExpress, and MS SQL Server that operates across all branches. Handles complete invoicing lifecycles—Tax Invoices, Credit Notes, and Debit Notes—while directly integrating with GST Portal REST APIs to automate e-Invoice (IRN) and e-Way Bill generation and cancellation, removing manual portal login overhead and preparing clean datasets for GSTR-1 return filing.",
+      "highlights": [
+        "Generates Tax Invoices, Credit Notes, and Debit Notes with branch-wise control and validation.",
+        "Automated e-Invoice (IRN) and e-Way Bill generation and cancellation via direct GST Portal REST APIs.",
+        "Eliminated manual portal logins and human data-entry errors with SQL Server stored-procedure audit tracking.",
+        "Operable across all branches with centralized storage, reporting, and reconciled GSTR-1 return filing data."
+      ],
+      "techStack": [
+        "C#",
+        "WinForms",
+        "DevExpress",
+        "GST Portal API",
+        "REST APIs",
+        "MS SQL Server"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "commercial-application",
+      "title": "Commercial Application",
+      "category": "Desktop App",
+      "year": "2025",
+      "featured": true,
+      "accent": "violet",
+      "summary": "Centralized customer and dynamic discount management system controlling customizable invoice and credit note discount rules.",
+      "description": "A highly configurable commercial management application that centralizes all customer records and governs dynamic discount policies. Teams can customize exactly how much discount each customer receives and configure whether each discount applies to Tax Invoices or Credit Notes without hard-coded changes.",
+      "highlights": [
+        "Centralized master management for all customer accounts and commercial terms.",
+        "Dynamic, customizable discount engine defining customer-specific rates and eligibility.",
+        "Flexible rule mapping to control which discounts apply on Invoices versus Credit Notes.",
+        "Eliminates manual calculation errors and streamlines billing approvals."
+      ],
+      "techStack": [
+        "C#",
+        "WinForms",
+        "DevExpress",
+        "MS SQL Server",
+        "ADO.NET"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "warehouse-application",
+      "title": "Warehouse Application",
+      "category": "Desktop App",
+      "year": "2025",
+      "featured": true,
+      "accent": "emerald",
+      "summary": "Post-production racking, palletization, and full material location tracking system for warehouse operations.",
+      "description": "An operational warehouse management application covering the complete post-production flow. Once products leave production, it manages racking systems and palletization, assigns exact storage locations, and provides complete real-time tracking of where every material is placed across the warehouse.",
+      "highlights": [
+        "Manages post-production product intake with structured racking and palletization workflows.",
+        "Defines and enforces exact rack and pallet storage locations for each material.",
+        "End-to-end tracking to instantly locate where any material is stored.",
+        "Improves dispatch speed, space utilization, and inventory accuracy."
+      ],
+      "techStack": [
+        "C#",
+        "WinForms",
+        "DevExpress",
+        "MS SQL Server",
+        "T-SQL"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "trip-loading-optimization",
+      "title": "Trip Management & Loading Optimization",
+      "category": "Desktop App",
+      "year": "2025",
+      "featured": true,
+      "accent": "amber",
+      "summary": "Area-based trip planning and sequence-guided loading optimization for multi-customer vehicles, supervisors, and loading operators.",
+      "description": "An end-to-end dispatch and logistics application built to handle high-volume invoice deliveries efficiently. Groups multiple invoices by delivery area into optimized trips so fewer vehicles travel to the same region, then guides both supervisors and loading operators with exact staging times and multi-customer loading sequences.",
+      "highlights": [
+        "Trip Management: Consolidates multiple invoices by delivery area to minimize redundant vehicle trips and optimize fleet usage.",
+        "Supervisor Guidance: Clearly indicates when and which product needs to be moved from storage to the loading point.",
+        "Operator Loading Sequence: Instructs operators on which bill's material to load, when, and in the exact sequence for multi-customer vehicles.",
+        "Reduces loading bottlenecks, dispatch delays, and unloading errors at customer stops."
+      ],
+      "techStack": [
+        "C#",
+        "WinForms",
+        "DevExpress",
+        "MS SQL Server",
+        "T-SQL"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "pine-labs-erp-modules",
+      "title": "ERP Modules & Pine Labs Integration",
+      "category": "ERP & API",
+      "year": "2025",
+      "featured": true,
+      "accent": "cyan",
+      "summary": "Custom C# WinForms & DevExpress ERP modules with integrated Pine Labs payment gateway workflows.",
+      "description": "Designed, developed, and maintained enterprise ERP desktop modules from scratch using C#, WinForms, and DevExpress Controls, along with seamless Pine Labs payment gateway integration and ongoing production support.",
+      "highlights": [
+        "Built rich desktop interfaces and business modules using DevExpress Controls.",
+        "Integrated Pine Labs payment workflows directly inside the ERP.",
+        "Designed relational database schemas and optimized T-SQL queries for data integrity."
+      ],
+      "techStack": [
+        "C#",
+        "WinForms",
+        "DevExpress",
+        "Pine Labs API",
+        "ADO.NET"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "bigquery-etl-pipeline",
+      "title": "SQL Server to BigQuery ETL Pipeline",
+      "category": "ERP & API",
+      "year": "2025",
+      "featured": true,
+      "accent": "violet",
+      "summary": "Batch-wise data synchronization pipeline moving large ERP datasets from MS SQL Server to Google BigQuery.",
+      "description": "Engineered batch-wise ETL pipelines to reliably synchronize high-volume operational data from MS SQL Server to Google BigQuery for analytics and reporting, ensuring clean, duplicate-free datasets.",
+      "highlights": [
+        "Implemented batch-wise extraction and upload for large MS SQL Server datasets.",
+        "Added pre-insert deletion logic to prevent duplicate records in BigQuery reporting.",
+        "Streamlined analytics readiness for business stakeholders."
+      ],
+      "techStack": [
+        "C#",
+        "MS SQL Server",
+        "Google BigQuery",
+        "ETL",
+        "T-SQL"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "dotnet-reporting-api",
+      "title": ".NET Core Reporting API",
+      "category": "ERP & API",
+      "year": "2024",
+      "featured": true,
+      "accent": "emerald",
+      "summary": "Lightweight REST API built with .NET Core and MS SQL Server to serve structured data for business reporting.",
+      "description": "Developed a focused reporting Web API using .NET Core backed by MS SQL Server queries and stored procedures to deliver accurate, timely data feeds matching business reporting requirements.",
+      "highlights": [
+        "Clean REST endpoints delivering structured reporting data from MS SQL Server.",
+        "Optimized SQL queries and stored procedures for fast report retrieval.",
+        "Tested and validated endpoints end-to-end with Postman."
+      ],
+      "techStack": [
+        ".NET Core",
+        "ASP.NET Web API",
+        "C#",
+        "MS SQL Server",
+        "Postman"
+      ],
+      "role": "Software Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "intelligent-library-system",
+      "title": "Intelligent Library Management System",
+      "category": "Web App",
+      "year": "2023",
+      "featured": true,
+      "accent": "amber",
+      "summary": "Django & MySQL web app for book transactions, automated email notifications, and an ML recommendation engine.",
+      "description": "Full-featured web application developed to manage book issue/renewal/return transactions and student records, enhanced with automated email alerts and machine-learning-based book recommendations.",
+      "highlights": [
+        "Managed book transactions, student records, and automated email alerts for issue, renewal, and return.",
+        "Integrated a recommendation engine using clustering and classification on borrowing history.",
+        "Built with Python, Django, and MySQL."
+      ],
+      "techStack": [
+        "Python",
+        "Django",
+        "MySQL",
+        "Machine Learning",
+        "HTML/CSS"
+      ],
+      "role": "Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    },
+    {
+      "id": "bill-generator-desktop",
+      "title": "Bill Generator Desktop Application",
+      "category": "Desktop App",
+      "year": "2022",
+      "featured": false,
+      "accent": "rose",
+      "summary": "Python & Tkinter billing desktop app that calculates itemized totals and emails PDF invoices to customers.",
+      "description": "A clean desktop billing utility built with Python, Tkinter, and MySQL that streamlines invoice creation, itemized total calculation, PDF bill generation, and automated customer email delivery.",
+      "highlights": [
+        "Calculates itemized totals accurately and persists billing records in MySQL.",
+        "Automatically generates and emails PDF bills directly to customers."
+      ],
+      "techStack": [
+        "Python",
+        "Tkinter",
+        "MySQL",
+        "PDF Generation"
+      ],
+      "role": "Developer",
+      "liveUrl": "",
+      "repoUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Developer",
+      "company": "Spectrum Dyes and Chemicals Pvt. Ltd.",
+      "period": "June 2024 — Present",
+      "location": "Surat, Gujarat",
+      "summary": "Designing, developing, integrating, and supporting enterprise ERP desktop modules, REST APIs, database systems, and ETL pipelines.",
+      "achievements": [
+        "ERP Development: Design, develop, and maintain ERP desktop modules and UIs from scratch using C# (WinForms) and DevExpress, along with ongoing feature enhancements.",
+        "Database Design & SQL Optimization: Design relational database schemas; write and optimize complex SQL queries and stored procedures across MS SQL Server, MySQL, and SQLite.",
+        "REST API Integrations: Automated e-Invoice (IRN) and e-Way Bill generation and cancellation through GST Portal REST APIs, removing manual portal login, and integrated Pine Labs payments into the ERP.",
+        ".NET Core API Development: Built a reporting API using .NET Core and MS SQL Server to provide data for reports as per business requirements.",
+        "Data Synchronization & ETL: Built batch-wise pipelines to move large datasets from MS SQL Server to Google BigQuery with pre-insert deletion logic to prevent duplicates.",
+        "SDLC & Production Support: Handle requirement analysis, testing, deployment, troubleshooting, bug fixing, and performance tuning."
+      ],
+      "tech": [
+        "C#",
+        ".NET Framework",
+        ".NET Core",
+        "WinForms",
+        "DevExpress",
+        "MS SQL Server",
+        "BigQuery",
+        "REST APIs"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Technology in Computer Science and Engineering",
+      "institution": "National Institute of Technology Nagaland",
+      "period": "August 2019 — May 2023",
+      "details": "CGPA: 8.96 / 10"
+    }
+  ],
+  "certifications": [
+    "SQL (Intermediate), SQL (Basic) and Python (Basic) — HackerRank",
+    "JOB-A-THON 12.0 Hiring Contest — GeeksforGeeks"
+  ],
+  "contact": {
+    "heading": "Let's connect & build together",
+    "subtitle": "Open to C#/.NET, ERP, backend API, and SQL engineering opportunities. Feel free to reach out by email, phone, or the form below.",
+    "responseTime": "Usually replies within 24 hours"
+  }
+}

@@ -1,0 +1,129 @@
+@model ProjectDetailViewModel
+@{
+    var project = Model.Project;
+    ViewData["Title"] = project.Title;
+}
+
+<section class="section detail-hero">
+    <div class="container">
+        <a class="back-link reveal" asp-controller="Home" asp-action="Index" asp-fragment="projects">
+            <partial name="_IconPartial" model="@("arrow-left")" />
+            <span>Back to all projects</span>
+        </a>
+
+        <div class="detail-banner accent-@project.Accent glass-card reveal">
+            <div class="detail-banner-meta">
+                <span class="project-category-badge">@project.Category</span>
+                <span class="project-year">@project.Year</span>
+                @if (project.Featured)
+                {
+                    <span class="featured-tag inline">Featured</span>
+                }
+            </div>
+            <h1 class="detail-title">@project.Title</h1>
+            <p class="detail-summary">@project.Summary</p>
+
+            <div class="detail-actions">
+                @if (!string.IsNullOrWhiteSpace(project.LiveUrl) && project.LiveUrl != "#")
+                {
+                    <a href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <span>Live Preview</span>
+                        <span class="btn-icon"><partial name="_IconPartial" model="@("arrow-up-right")" /></span>
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(project.RepoUrl) && project.RepoUrl != "#")
+                {
+                    <a href="@project.RepoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <span class="btn-icon"><partial name="_IconPartial" model="@("github")" /></span>
+                        <span>Source Code</span>
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <article class="detail-content glass-card reveal">
+                <h2>Project Overview</h2>
+                <p>@project.Description</p>
+
+                @if (project.Highlights.Count > 0)
+                {
+                    <h3>Key Highlights &amp; Impact</h3>
+                    <ul class="detail-list">
+                        @foreach (var point in project.Highlights)
+                        {
+                            <li>
+                                <span class="check-icon"><partial name="_IconPartial" model="@("check")" /></span>
+                                <span>@point</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </article>
+
+            <aside class="detail-sidebar">
+                <div class="sidebar-card glass-card reveal" data-delay="70">
+                    <h3>Project Details</h3>
+                    <dl class="meta-dl">
+                        <div>
+                            <dt>Role</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(project.Role) ? "Developer" : project.Role)</dd>
+                        </div>
+                        <div>
+                            <dt>Category</dt>
+                            <dd>@project.Category</dd>
+                        </div>
+                        <div>
+                            <dt>Year</dt>
+                            <dd>@project.Year</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="sidebar-card glass-card reveal" data-delay="120">
+                    <h3>Tech Stack</h3>
+                    <div class="tag-row">
+                        @foreach (var tech in project.TechStack)
+                        {
+                            <span class="tech-tag">@tech</span>
+                        }
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        @if (Model.RelatedProjects.Count > 0)
+        {
+            <div class="related-section">
+                <h2 class="related-heading reveal">More Projects</h2>
+                <div class="projects-grid two-col">
+                    @foreach (var rel in Model.RelatedProjects)
+                    {
+                        <article class="project-card glass-card reveal">
+                            <a class="project-banner compact accent-@rel.Accent" asp-controller="Home" asp-action="Project" asp-route-id="@rel.Id">
+                                <div class="banner-top">
+                                    <span class="project-category-badge">@rel.Category</span>
+                                    <span class="project-year">@rel.Year</span>
+                                </div>
+                                <div class="banner-art" aria-hidden="true">
+                                    <span class="banner-code">@(rel.Id.Replace("-", "_"))</span>
+                                </div>
+                            </a>
+                            <div class="project-body">
+                                <div class="project-title-row">
+                                    <h3>
+                                        <a asp-controller="Home" asp-action="Project" asp-route-id="@rel.Id">@rel.Title</a>
+                                    </h3>
+                                    <a class="project-arrow" asp-controller="Home" asp-action="Project" asp-route-id="@rel.Id" aria-label="View @rel.Title">
+                                        <partial name="_IconPartial" model="@("arrow-up-right")" />
+                                    </a>
+                                </div>
+                                <p class="project-summary">@rel.Summary</p>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

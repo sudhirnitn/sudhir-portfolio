@@ -1,0 +1,485 @@
+@using System.Text.Json
+@model PortfolioViewModel
+@{
+    var p = Model.Portfolio;
+    var profile = p.Profile;
+    ViewData["Title"] = string.Empty;
+    var rolesJson = JsonSerializer.Serialize(profile.RotatingRoles);
+}
+
+<section class="hero section">
+    <div class="container hero-grid">
+        <div class="hero-content reveal">
+            @if (profile.IsAvailable)
+            {
+                <div class="availability-badge">
+                    <span class="pulse-dot"></span>
+                    <span>@profile.AvailabilityText</span>
+                </div>
+            }
+
+            <p class="hero-greeting">@profile.Greeting <span class="hero-name">@profile.FullName</span></p>
+            <h1 class="hero-title">
+                @profile.HeadlinePrefix
+                <span class="gradient-text">@profile.HeadlineHighlight</span>
+                @profile.HeadlineSuffix
+            </h1>
+
+            <div class="hero-role-row">
+                <span class="role-prefix">&gt;_</span>
+                <span class="rotating-role" id="rotatingRole" data-roles='@Html.Raw(rolesJson)'>
+                    @(profile.RotatingRoles.FirstOrDefault() ?? ".NET Developer")
+                </span>
+                <span class="caret" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-bio">@profile.ShortBio</p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary btn-lg">
+                    <span>Explore Projects</span>
+                    <span class="btn-icon"><partial name="_IconPartial" model="@("arrow-right")" /></span>
+                </a>
+                <a href="#contact" class="btn btn-secondary btn-lg">Get In Touch</a>
+            </div>
+
+            <div class="hero-socials">
+                @foreach (var link in profile.SocialLinks)
+                {
+                    <a href="@link.Url"
+                       class="social-pill"
+                       target="@(link.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? "_blank" : null)"
+                       rel="@(link.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase) ? "noopener noreferrer" : null)"
+                       aria-label="@link.Name"
+                       title="@link.Name">
+                        <partial name="_IconPartial" model="link.Icon" />
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(profile.Location))
+                {
+                    <span class="hero-location">
+                        <partial name="_IconPartial" model="@("map-pin")" />
+                        <span>@profile.Location</span>
+                    </span>
+                }
+            </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="120">
+            <div class="code-card glass-card">
+                <div class="code-card-header">
+                    <div class="window-dots" aria-hidden="true">
+                        <span class="dot red"></span>
+                        <span class="dot amber"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="code-filename">DeveloperProfile.cs</span>
+                    <span class="code-lang">.NET 10</span>
+                </div>
+                <pre class="code-body"><code>@foreach (var line in profile.CodeCardLines)
+{<span class="code-line">@line</span>
+}</code></pre>
+                <div class="code-card-footer">
+                    <span class="status-chip"><span class="status-ok"></span>Build Succeeded</span>
+                    <span class="status-meta">0 errors · 0 warnings</span>
+                </div>
+            </div>
+
+            <div class="floating-chip chip-top glass-card">
+                <span class="chip-icon"><partial name="_IconPartial" model="@("server")" /></span>
+                <div>
+                    <strong>C# &amp; .NET</strong>
+                    <small>WinForms · DevExpress · API</small>
+                </div>
+            </div>
+
+            <div class="floating-chip chip-bottom glass-card">
+                <span class="chip-icon"><partial name="_IconPartial" model="@("database")" /></span>
+                <div>
+                    <strong>SQL &amp; BigQuery</strong>
+                    <small>T-SQL · ETL · GST APIs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid glass-card reveal">
+            @foreach (var stat in p.Stats)
+            {
+                <div class="stat-item">
+                    <div class="stat-value">
+                        <span class="counter" data-target="@stat.Value">0</span><span class="stat-suffix">@stat.Suffix</span>
+                    </div>
+                    <div class="stat-label">@stat.Label</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">01 · Overview</span>
+            <h2 class="section-title">@p.About.Heading</h2>
+            <p class="section-subtitle">@p.About.Subtitle</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-copy glass-card reveal">
+                @foreach (var para in p.About.Paragraphs)
+                {
+                    <p>@para</p>
+                }
+
+                <div class="highlights-grid">
+                    @foreach (var item in p.About.Highlights)
+                    {
+                        <div class="highlight-item">
+                            <span class="highlight-label">@item.Label</span>
+                            <strong class="highlight-value">@item.Value</strong>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="services-grid">
+                @for (var i = 0; i < p.Services.Count; i++)
+                {
+                    var service = p.Services[i];
+                    <article class="service-card glass-card reveal" data-delay="@(i * 60)">
+                        <div class="service-icon">
+                            <partial name="_IconPartial" model="service.Icon" />
+                        </div>
+                        <h3>@service.Title</h3>
+                        <p>@service.Description</p>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">02 · Expertise</span>
+            <h2 class="section-title">Skills &amp; Technologies</h2>
+            <p class="section-subtitle">Tools and frameworks I rely on to ship production-ready software.</p>
+        </div>
+
+        <div class="skills-grid">
+            @for (var i = 0; i < p.SkillCategories.Count; i++)
+            {
+                var cat = p.SkillCategories[i];
+                <article class="skill-card glass-card reveal" data-delay="@(i * 70)">
+                    <div class="skill-card-head">
+                        <span class="service-icon small">
+                            <partial name="_IconPartial" model="cat.Icon" />
+                        </span>
+                        <h3>@cat.Name</h3>
+                    </div>
+
+                    <div class="skill-list">
+                        @foreach (var skill in cat.Items)
+                        {
+                            var level = Math.Clamp(skill.Level, 0, 100);
+                            <div class="skill-row">
+                                <div class="skill-meta">
+                                    <span>@skill.Name</span>
+                                    <span class="skill-pct">@level%</span>
+                                </div>
+                                <div class="skill-track" role="progressbar" aria-label="@skill.Name proficiency" aria-valuenow="@level" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="skill-fill" data-level="@level"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-header section-header-row reveal">
+            <div>
+                <span class="section-eyebrow">03 · Selected Work</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">A curated mix of web applications, APIs, and developer utilities.</p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+                @foreach (var category in Model.ProjectCategories)
+                {
+                    <button type="button" class="filter-pill" data-filter="@category.ToLowerInvariant()" role="tab" aria-selected="false">@category</button>
+                }
+            </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+            @for (var i = 0; i < p.Projects.Count; i++)
+            {
+                var project = p.Projects[i];
+                var catKey = project.Category.ToLowerInvariant();
+                <article class="project-card glass-card reveal" data-category="@catKey" data-accent="@project.Accent" data-delay="@((i % 3) * 70)">
+                    <a class="project-banner accent-@project.Accent" asp-controller="Home" asp-action="Project" asp-route-id="@project.Id" aria-label="View details for @project.Title">
+                        <div class="banner-top">
+                            <span class="project-category-badge">@project.Category</span>
+                            <span class="project-year">@project.Year</span>
+                        </div>
+                        <div class="banner-art" aria-hidden="true">
+                            <span class="banner-code">@(project.Id.Replace("-", "_"))</span>
+                            <div class="banner-bars">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        @if (project.Featured)
+                        {
+                            <span class="featured-tag">Featured</span>
+                        }
+                    </a>
+
+                    <div class="project-body">
+                        <div class="project-title-row">
+                            <h3>
+                                <a asp-controller="Home" asp-action="Project" asp-route-id="@project.Id">@project.Title</a>
+                            </h3>
+                            <a class="project-arrow" asp-controller="Home" asp-action="Project" asp-route-id="@project.Id" aria-label="Open @project.Title case study">
+                                <partial name="_IconPartial" model="@("arrow-up-right")" />
+                            </a>
+                        </div>
+
+                        <p class="project-summary">@project.Summary</p>
+
+                        <div class="tag-row">
+                            @foreach (var tech in project.TechStack.Take(4))
+                            {
+                                <span class="tech-tag">@tech</span>
+                            }
+                            @if (project.TechStack.Count > 4)
+                            {
+                                <span class="tech-tag muted">+@(project.TechStack.Count - 4)</span>
+                            }
+                        </div>
+
+                        <div class="project-footer">
+                            <a class="text-link" asp-controller="Home" asp-action="Project" asp-route-id="@project.Id">
+                                Case Study <partial name="_IconPartial" model="@("arrow-right")" />
+                            </a>
+                            <div class="project-ext-links">
+                                @if (!string.IsNullOrWhiteSpace(project.RepoUrl) && project.RepoUrl != "#")
+                                {
+                                    <a href="@project.RepoUrl" target="_blank" rel="noopener noreferrer" aria-label="@project.Title source code" title="GitHub Repository">
+                                        <partial name="_IconPartial" model="@("github")" />
+                                    </a>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(project.LiveUrl) && project.LiveUrl != "#")
+                                {
+                                    <a href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" aria-label="@project.Title live demo" title="Live Preview">
+                                        <partial name="_IconPartial" model="@("globe")" />
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="experience">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">04 · Journey</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+            <p class="section-subtitle">Roles, impact, and academic foundation along the way.</p>
+        </div>
+
+        <div class="timeline-layout">
+            <div class="timeline">
+                @for (var i = 0; i < p.Experience.Count; i++)
+                {
+                    var exp = p.Experience[i];
+                    <article class="timeline-item reveal" data-delay="@(i * 80)">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-card glass-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3>@exp.Role</h3>
+                                    <p class="timeline-company">@exp.Company <span class="sep">·</span> @exp.Location</p>
+                                </div>
+                                <span class="period-pill">@exp.Period</span>
+                            </div>
+                            <p class="timeline-summary">@exp.Summary</p>
+                            @if (exp.Achievements.Count > 0)
+                            {
+                                <ul class="timeline-list">
+                                    @foreach (var achievement in exp.Achievements)
+                                    {
+                                        <li>@achievement</li>
+                                    }
+                                </ul>
+                            }
+                            <div class="tag-row">
+                                @foreach (var t in exp.Tech)
+                                {
+                                    <span class="tech-tag">@t</span>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <aside class="education-col">
+                <div class="edu-card glass-card reveal">
+                    <span class="section-eyebrow">Education</span>
+                    @foreach (var edu in p.Education)
+                    {
+                        <div class="edu-item">
+                            <h3>@edu.Degree</h3>
+                            <p class="edu-inst">@edu.Institution</p>
+                            <span class="period-pill">@edu.Period</span>
+                            <p class="edu-details">@edu.Details</p>
+                        </div>
+                    }
+                </div>
+
+                @if (p.Certifications.Count > 0)
+                {
+                    <div class="edu-card glass-card reveal" data-delay="90">
+                        <span class="section-eyebrow">Certifications &amp; Achievements</span>
+                        <ul class="timeline-list" style="margin-bottom:0;">
+                            @foreach (var cert in p.Certifications)
+                            {
+                                <li>@cert</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <span class="section-eyebrow">05 · Contact</span>
+                <h2 class="section-title">@p.Contact.Heading</h2>
+                <p class="section-subtitle left">@p.Contact.Subtitle</p>
+
+                <div class="contact-meta-list">
+                    @{
+                        var gmailComposeUrl = $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(profile.Email)}";
+                    }
+                    <div class="contact-meta-card glass-card">
+                        <a href="@gmailComposeUrl" target="_blank" rel="noopener noreferrer" class="service-icon small" aria-label="Compose email to @profile.Email" title="Open in Gmail">
+                            <partial name="_IconPartial" model="@("mail")" />
+                        </a>
+                        <div class="meta-text">
+                            <span class="highlight-label">Email</span>
+                            <a href="@gmailComposeUrl" target="_blank" rel="noopener noreferrer" class="meta-link" title="Open in Gmail">@profile.Email</a>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="@profile.Email" title="Copy email address" aria-label="Copy email address">
+                            <partial name="_IconPartial" model="@("copy")" />
+                        </button>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(profile.Phone))
+                    {
+                        var telHref = $"tel:{profile.Phone.Replace(" ", "")}";
+                        <div class="contact-meta-card glass-card">
+                            <a href="@telHref" class="service-icon small" aria-label="Call @profile.Phone" title="Call @profile.Phone">
+                                <partial name="_IconPartial" model="@("phone")" />
+                            </a>
+                            <div class="meta-text">
+                                <span class="highlight-label">Phone</span>
+                                <a href="@telHref" class="meta-link">@profile.Phone</a>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy="@profile.Phone" title="Copy phone number" aria-label="Copy phone number">
+                                <partial name="_IconPartial" model="@("copy")" />
+                            </button>
+                        </div>
+                    }
+
+                    <div class="contact-meta-card glass-card">
+                        <div class="service-icon small">
+                            <partial name="_IconPartial" model="@("map-pin")" />
+                        </div>
+                        <div class="meta-text">
+                            <span class="highlight-label">Location</span>
+                            <strong>@profile.Location</strong>
+                        </div>
+                    </div>
+
+                    <div class="contact-meta-card glass-card">
+                        <div class="service-icon small">
+                            <partial name="_IconPartial" model="@("clock")" />
+                        </div>
+                        <div class="meta-text">
+                            <span class="highlight-label">Availability</span>
+                            <strong>@p.Contact.ResponseTime</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrap glass-card reveal" data-delay="100">
+                @if (TempData["ContactSuccess"] is string okMsg)
+                {
+                    <div class="form-alert success">@okMsg</div>
+                }
+                @if (TempData["ContactError"] is string errMsg)
+                {
+                    <div class="form-alert error">@errMsg</div>
+                }
+
+                <form asp-controller="Home" asp-action="Contact" method="post" id="contactForm" class="contact-form" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-row-2">
+                        <div class="field-group">
+                            <label for="Name">Your Name</label>
+                            <input id="Name" name="Name" type="text" placeholder="e.g. Rohan Verma" required maxlength="100" autocomplete="name" />
+                            <span class="field-error" data-error-for="Name"></span>
+                        </div>
+                        <div class="field-group">
+                            <label for="Email">Email Address</label>
+                            <input id="Email" name="Email" type="email" placeholder="rohan@example.com" required maxlength="150" autocomplete="email" />
+                            <span class="field-error" data-error-for="Email"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="Subject">Subject</label>
+                        <input id="Subject" name="Subject" type="text" placeholder="Project inquiry / Collaboration / Job role" required maxlength="150" />
+                        <span class="field-error" data-error-for="Subject"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="Message">Message</label>
+                        <textarea id="Message" name="Message" rows="5" placeholder="Tell me about your project, timeline, or idea..." required minlength="10" maxlength="2000"></textarea>
+                        <span class="field-error" data-error-for="Message"></span>
+                    </div>
+
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="contactSubmitBtn">
+                        <span class="btn-label">Send Message</span>
+                        <span class="btn-icon"><partial name="_IconPartial" model="@("send")" /></span>
+                    </button>
+                    <p class="form-footnote">Messages are validated and delivered directly to @profile.Email.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
