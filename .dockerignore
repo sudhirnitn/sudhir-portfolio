@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+.git/
+.gitignore
+publish/
+Data/messages.json
+*.user
+*.suo
+*.log
+README.md
