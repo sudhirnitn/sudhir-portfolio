@@ -1,0 +1,31 @@
+# .NET / Visual Studio build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+out/
+
+# IDE & user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+*~
+
+# Local runtime data & secrets (never commit!)
+Data/messages.json
+appsettings.Local.json
+secrets.json
+.env
+*.pfx
+*.key
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
